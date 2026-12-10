@@ -93,7 +93,7 @@
   }
   function local(id) {
     var p=photos[id];
-    return "assets/tour-photos/"+(p&&p.asset?p.asset:id+".webp");
+    return "assets/tour-photos/"+(p&&p.asset?p.asset:id+".webp")+(p&&p.generated?"?v=1ae7c83":"");
   }
   function sourcePage(file) {
     return "https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(file.replace(/ /g,"_"));
