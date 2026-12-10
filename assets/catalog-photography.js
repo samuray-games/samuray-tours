@@ -16,7 +16,23 @@
     bay:      {file:"Rainbow Bridge as seen from Odaiba at night.jpg", credit:"Dquai, CC BY-SA 4.0", license:"https://creativecommons.org/licenses/by-sa/4.0/", alt:"Радужный мост из Одайбы вечером"},
     fuji:     {file:"Fuji Kawaguchi 457.JPG", credit:"Wikimedia Commons, CC0", license:"https://creativecommons.org/publicdomain/zero/1.0/", alt:"Гора Фудзи и озеро Кавагути"},
     kamakura: {file:"The Great Buddha of Kamakura (Daibutsu).jpg", credit:"Wikimedia Commons, CC BY 2.0", license:"https://creativecommons.org/licenses/by/2.0/", alt:"Великий Будда Камакуры"},
-    karaoke:  {file:"Room 601, Karaoke Kan, Tokyo.jpg", credit:"Wikimedia Commons", license:"https://commons.wikimedia.org/wiki/File:Room_601,_Karaoke_Kan,_Tokyo.jpg", alt:"Караоке-зал в Токио"}
+    karaoke:  {file:"Room 601, Karaoke Kan, Tokyo.jpg", credit:"Wikimedia Commons", license:"https://commons.wikimedia.org/wiki/File:Room_601,_Karaoke_Kan,_Tokyo.jpg", alt:"Караоке-зал в Токио"},
+
+    visual3d: {file:"3d-tokyo.png",asset:"visual-3d.png",generated:true,credit:"Иллюстрация SamuRay Tours",alt:"Три атмосферы Токио: синтоистский храм, молодёжная улица Харадзюку и деловой квартал Гиндза"},
+    visualAsakusa: {file:"asakusa-edo-tokyo.png",asset:"visual-asakusa.png",generated:true,credit:"Иллюстрация SamuRay Tours",alt:"Старая торговая Асакуса ведёт к Каминаримон и современному Токио"},
+    visualTsukiji: {file:"tsukiji-gourmet.png",asset:"visual-tsukiji.png",generated:true,credit:"Иллюстрация SamuRay Tours",alt:"Аппетитная японская подача морепродуктов с рынка Цукидзи"},
+    visualYanaka: {file:"yanaka-otome-inari.png",asset:"visual-yanaka.png",generated:true,credit:"Иллюстрация SamuRay Tours",alt:"Улица Янака Гиндза и красные тории туннеля Отамэ Инари"},
+    visualDepachika: {file:"depachika-food-hall.png",asset:"visual-depachika.png",generated:true,credit:"Иллюстрация SamuRay Tours",alt:"Витрины депачика с вагаси, фруктами, бэнто и суши"},
+    visualShinjuku: {file:"shinjuku-neon.png",asset:"visual-shinjuku.png",generated:true,credit:"Иллюстрация SamuRay Tours",alt:"Яркий неоновый Синдзюку ночью после дождя"},
+    visualKaraoke: {file:"modern-karaoke-microphone.png",asset:"visual-karaoke.png",generated:true,credit:"Иллюстрация SamuRay Tours",alt:"Современная караоке-комната с беспроводным микрофоном и неоновым светом"},
+    visualContrast: {file:"ginza-asakusa-contrast.png",asset:"visual-contrast.png",generated:true,credit:"Иллюстрация SamuRay Tours",alt:"Современная Гиндза и традиционная Асакуса в контрастном диптихе"},
+    visualGardens: {file:"tokyo-garden-temple.png",asset:"visual-gardens.png",generated:true,credit:"Иллюстрация SamuRay Tours",alt:"Японский сад с прудом, мостиком и храмом на фоне Токио"},
+    visualCulinary: {file:"tokyo-food-day.png",asset:"visual-culinary.png",generated:true,credit:"Иллюстрация SamuRay Tours",alt:"Рамен, темпура, якитори, суши и вагаси на гастрономической прогулке"},
+    visualNight: {file:"tokyo-night-neon.png",asset:"visual-nightfull.png",generated:true,credit:"Иллюстрация SamuRay Tours",alt:"Неоновые огни перекрёстка Сибуи и ночных улиц Токио"},
+    visualExpress: {file:"tokyo-in-one-day.png",asset:"visual-express.png",generated:true,credit:"Иллюстрация SamuRay Tours",alt:"Несколько ракурсов Сибуи: перекрёсток, Хатико и Shibuya Sky"},
+    visualFamily: {file:"tokyo-family.png",asset:"visual-family.png",generated:true,credit:"Иллюстрация SamuRay Tours",alt:"Семья с детьми открывает яркую торговую улицу Асакусы"},
+    visualClassic: {file:"imperial-gardens.png",asset:"visual-classic.png",generated:true,credit:"Иллюстрация SamuRay Tours",alt:"Широкая лужайка и каменные стены Императорских садов Токио"},
+    visualOdaiba: {file:"odaiba-rainbow-bridge.png",asset:"visual-odaiba.png",generated:true,credit:"Иллюстрация SamuRay Tours",alt:"Радужный мост над Токийским заливом в ярких вечерних огнях"}
   };
   var tourPhoto = {
     "3d":"shibuya", "asakusa":"asakusa", "tsukiji":"tsukiji", "akiba":"akiba",
@@ -26,14 +42,25 @@
     "shinjuku":"shinjuku", "classic":"classic", "contrast":"ginza",
     "temples":"garden", "culinary":"tsukiji", "nightfull":"shinjuku",
     "express":"shibuya", "family":"asakusa", "imperial":"station",
-    "odaiba":"bay", "karaoke":"karaoke", "kawaguchiko":"fuji", "kamakura":"kamakura"
+    "odaiba":"bay", "karaoke":"karaoke", "kawaguchiko":"fuji", "kamakura":"kamakura",
+    "3d":"visual3d","asakusa":"visualAsakusa","tsukiji":"visualTsukiji","yanaka":"visualYanaka",
+    "depachika":"visualDepachika","shinjuku":"visualShinjuku","karaoke":"visualKaraoke",
+    "contrast":"visualContrast","gardens":"visualGardens","temples":"visualGardens",
+    "culinary":"visualCulinary","nightfull":"visualNight","express":"visualExpress",
+    "family":"visualFamily","classic":"visualClassic","odaiba":"visualOdaiba"
   };
   var labels = {
     shibuya:"Современный Токио",asakusa:"Старый Токио",tsukiji:"Вкус Токио",
     ginza:"Элегантный Токио",akiba:"Город огней",yanaka:"Токио без спешки",
     shinjuku:"После заката",classic:"Два лица города",garden:"Тишина и история",
     sakura:"Сезон в Токио",station:"Архитектура города",bay:"Токио у воды",
-    fuji:"За пределами столицы",kamakura:"Историческая Япония",karaoke:"Вечер в Токио"
+    fuji:"За пределами столицы",kamakura:"Историческая Япония",karaoke:"Вечер в Токио",
+    visual3d:"Три лица Токио",visualAsakusa:"Из Эдо в Токио",visualTsukiji:"Вкус Цукидзи",
+    visualYanaka:"Янака и тории",visualDepachika:"Гастрономический этаж",visualShinjuku:"Неоновый Синдзюку",
+    visualKaraoke:"Современное караоке",visualContrast:"Гиндза встречает Асакусу",
+    visualGardens:"Сад и храм",visualCulinary:"Вкусный Токио",visualNight:"Токио в неоне",
+    visualExpress:"Три ракурса Сибуи",visualFamily:"Семейная Асакуса",
+    visualClassic:"Императорские сады",visualOdaiba:"Радужный мост"
   };
   var sheet = document.createElement("style");
   sheet.id="samuray-photo-layer-style";
@@ -65,7 +92,8 @@
     return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(file.replace(/ /g,"_"))+"?width=1100";
   }
   function local(id) {
-    return "assets/tour-photos/"+id+".webp";
+    var p=photos[id];
+    return "assets/tour-photos/"+(p&&p.asset?p.asset:id+".webp");
   }
   function sourcePage(file) {
     return "https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(file.replace(/ /g,"_"));
@@ -78,6 +106,11 @@
     img.loading="lazy";
     img.setAttribute("data-photo-id",pid);
     img.onerror=function(){
+      if(p.generated) {
+        var generatedParent=img.closest(".tour-photo-open");
+        if(generatedParent)generatedParent.style.display="none";
+        return;
+      }
       if(img.getAttribute("data-source-mode")!=="remote") {
         img.setAttribute("data-source-mode","remote");
         img.src=url(p.file);
@@ -128,13 +161,19 @@
     var id=poster.getAttribute("data-tour-poster-id");
     var pid=tourPhoto[id],photo=photos[pid];
     if(!photo)return;
-    if(poster.getAttribute("data-photo-ready")===pid)return;
+    if(poster.getAttribute("data-photo-ready")===pid||poster.getAttribute("data-photo-failed")==="1")return;
     var art=poster.querySelector(".tour-poster-artstage");
     if(!art)return;
     poster.setAttribute("data-photo-ready",pid);
     art.style.backgroundImage="linear-gradient(0deg,rgba(17,24,27,.15),rgba(17,24,27,0)),url('"+local(pid)+"')";
     var probe=new Image();
     probe.onerror=function(){
+      if(photo.generated) {
+        poster.setAttribute("data-photo-failed","1");
+        poster.removeAttribute("data-photo-ready");
+        art.style.backgroundImage="";
+        return;
+      }
       art.style.backgroundImage="linear-gradient(0deg,rgba(17,24,27,.15),rgba(17,24,27,0)),url('"+url(photo.file)+"')";
     };
     probe.src=local(pid);
@@ -151,6 +190,11 @@
     var list=document.createElement("ul");
     Object.keys(photos).forEach(function(key){
       var p=photos[key],li=document.createElement("li");
+      if(p.generated) {
+        li.textContent=p.alt+" - "+p.credit;
+        list.appendChild(li);
+        return;
+      }
       var a=document.createElement("a");
       a.href=sourcePage(p.file);
       a.textContent=p.file;
