@@ -71,6 +71,8 @@
     return null;
   }
 
+  function same(el,v){return window.SAMURAY_CATALOG_LOCALE?window.SAMURAY_CATALOG_LOCALE.equals(el,v):el.textContent===v;}
+  function original(el){return window.SAMURAY_CATALOG_LOCALE?window.SAMURAY_CATALOG_LOCALE.original(el):el.textContent;}
   function modalId(){
     var p=m&&m.querySelector(".tour-detail-poster[data-tour-poster-id]");
     if(p&&D[p.getAttribute("data-tour-poster-id")])return p.getAttribute("data-tour-poster-id");
@@ -80,7 +82,7 @@
     var h=m&&m.querySelector("h2");
     if(h){
       for(var i=0;i<ids.length;i++){
-        if(D[ids[i]].title===h.textContent.trim())return ids[i];
+        if(D[ids[i]].title===original(h).trim())return ids[i];
       }
     }
     return null;
@@ -148,7 +150,7 @@
   }
 
   function renderPrice(b,text){
-    if(b.textContent!==text)b.textContent=text;
+    if(!same(b,text))b.textContent=text;
     b.setAttribute("data-canonical-price",text);
     b.setAttribute("data-price-layout","v5");
   }
@@ -176,7 +178,7 @@
       var id=c.getAttribute("data-tour-id");
       if(!id||!D[id])continue;
       var s=c.querySelectorAll(".meta span");
-      if(s[0]&&s[0].textContent!==D[id].duration)s[0].textContent=D[id].duration;
+      if(s[0]&&!same(s[0],D[id].duration))s[0].textContent=D[id].duration;
       if(s[1])s[1].classList.add("tour-meta-type-hidden");
     }
   }
@@ -192,7 +194,7 @@
 
     busy=true;
     try{
-      var desc=lead.textContent.trim();
+      var desc=original(lead).trim();
       var h=m.querySelector("h2");
       if(h){
         h.classList.add("tour-detail-title-hidden");
@@ -210,9 +212,9 @@
         var sm=info[i].querySelector("small");
         var b=info[i].querySelector("b");
         if(!sm||!b)continue;
-        var label=sm.textContent.trim();
-        if(label==="Длительность"&&b.textContent!==t.duration)b.textContent=t.duration;
-        if(label==="Стоимость"&&(b.getAttribute("data-price-layout")!=="v5"||b.textContent!==t.fullPrice))renderPrice(b,t.fullPrice);
+        var label=original(sm).trim();
+        if(label==="Длительность"&&!same(b,t.duration))b.textContent=t.duration;
+        if(label==="Стоимость"&&(b.getAttribute("data-price-layout")!=="v5"||!same(b,t.fullPrice)))renderPrice(b,t.fullPrice);
       }
     }finally{
       busy=false;

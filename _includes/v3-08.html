@@ -108,12 +108,16 @@
 }
 
  function openApplicationState(id){
-  var t=id && tourMap[id] ? tourMap[id] : null;
+  var catalog=window.SAMURAY_TOUR_CATALOG;
+  var canonical=id && catalog && Object.prototype.hasOwnProperty.call(catalog,id) ? catalog[id] : null;
+  var t=canonical ? [canonical.title,canonical.fullPrice] : id && tourMap[id] ? tourMap[id] : null;
   var modal=document.getElementById("applyModal");
   if(!modal){return;}
   restoreApplyForm();
   bindApplyForm();
   resetApplicationFields(t);
+  var selectedId=document.getElementById("tourId");
+  if(canonical && selectedId){selectedId.value=id;}
   var status=document.getElementById("formStatus");
   if(status){status.innerHTML="Заявка ни к чему не обязывает. Сначала подтверждаем дату.";status.style.color="";}
   modal.scrollTop=0;
@@ -151,8 +155,8 @@
   wrap.innerHTML=
    "<div class=\"success-box\">"+
     "<div class=\"kicker\">Заявка отправлена</div>"+
-    "<h2>Спасибо, "+esc(data.name)+".</h2>"+
-    "<p>Заявка на «"+esc(data.tourTitle)+"» сохранена. Я проверю дату и свяжусь с вами по указанному контакту. Бронирование считается подтверждённым только после моего ответа.</p>"+
+    "<h2><span>Спасибо, </span><span data-no-catalog-i18n>"+esc(data.name)+"</span>.</h2>"+
+    "<p><span>Заявка на «</span>"+esc(data.tourTitle)+"<span>» сохранена. Я проверю дату и свяжусь с вами по указанному контакту. Бронирование считается подтверждённым только после моего ответа.</span></p>"+
     "<div class=\"success-meta\">"+
      "<div><small>CRM Notion</small>"+(notionUrl ? "<a href=\""+esc(notionUrl)+"\" target=\"_blank\" rel=\"noopener\">Открыть карточку</a>" : "<span>Недоступно</span>")+"</div>"+
      "<div><small>Календарь</small>"+(calendarUrl ? "<a href=\""+esc(calendarUrl)+"\" target=\"_blank\" rel=\"noopener\">"+esc(calendarTitle)+"</a>" : "<span>Недоступно</span>")+"</div>"+

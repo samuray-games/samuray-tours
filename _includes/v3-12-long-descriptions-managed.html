@@ -62,7 +62,7 @@
     if(!lead){return false;}
     var block=document.createElement("details");
     block.className="tour-long-description";
-    block.innerHTML='<summary>Подробное описание</summary><div class="tour-long-description__body">'+html+'</div>';
+    block.innerHTML='<summary>Подробное описание</summary><div class="tour-long-description__body" data-catalog-tour="'+id+'">'+html+'</div>';
     lead.insertAdjacentElement("afterend",block);
     return true;
   }

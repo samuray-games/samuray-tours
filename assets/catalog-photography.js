@@ -136,7 +136,9 @@
     var button=document.createElement("button");
     button.type="button";
     button.className="tour-photo-open";
-    button.setAttribute("aria-label","Подробнее: "+(card.querySelector("h3")||{}).textContent);
+    var heading=card.querySelector("h3");
+    var locale=window.SAMURAY_CATALOG_LOCALE;
+    button.setAttribute("aria-label","Подробнее: "+(locale?locale.original(heading):(heading||{}).textContent));
     var img=document.createElement("img");
     setImage(img,pid);
     button.appendChild(img);
