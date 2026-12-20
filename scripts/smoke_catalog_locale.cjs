@@ -8,7 +8,8 @@ const injectProps=async scope=>scope.evaluate(el=>Array.from(el.querySelectorAll
 const checkEnglish=async(scope,label)=>{const chunks=[await scope.innerText(),...await injectProps(scope)];const bad=chunks.flatMap(t=>(t||"").split("\n")).find(t=>cyr.test(t)&&!/^(test|mock)/i.test(t)); A(!bad,label+": untranslated "+bad);};
 const clickLang=async(page,lang)=>{await page.locator('[data-catalog-language="'+lang+'"]:visible').first().click();await wait(page);A.equal(await page.locator("html").getAttribute("lang"),lang);};
 const state=async page=>page.evaluate(()=>({scrollY,detail:document.querySelector('#modal').scrollTop,filter:document.querySelector('#filters .active')?.getAttribute("onclick")||null,apply:document.querySelector("#applyModal").classList.contains("open"),checked:[...document.querySelectorAll('input[name=interests]:checked')].map(x=>x.value),values:[...document.querySelectorAll('#tourApplication input:not([type=hidden]):not([type=checkbox]), #tourApplication select, #tourApplication textarea')].map(x=>[x.name,x.value])}));
-const approvedUSD={"3d":250,asakusa:230,shinjuku:260,tsukiji:280,classic:450,yanaka:220,akiba:260,architecture:270,gardens:230,depachika:250,"season-express":260,hanami:290,momiji:290,"season-special":500,express:500,imperial:450,culinary:480,odaiba:450,temples:450,contrast:450,family:460};
+const approvedUSD={"3d":250,asakusa:230,shinjuku:260,tsukiji:280,classic:450,yanaka:220,akiba:260,architecture:270,gardens:230,depachika:250,"season-express":260,hanami:290,momiji:290,"season-special":500,express:500,imperial:450,culinary:480,odaiba:450,temples:450,contrast:450,family:460,karaoke:250,kamakura:480,kawaguchiko:550,nightfull:550};
+const customGroups=new Set(['karaoke','kamakura','kawaguchiko','nightfull']);
 const expectedCard=id=>Object.hasOwn(approvedUSD,id)?"US$"+approvedUSD[id]:"Request a quote in USD";
 (async()=>{
 const chrome=process.env.SPARTICUZ_MODULE ? ((await import(process.env.SPARTICUZ_MODULE)).default) : null;
@@ -30,6 +31,7 @@ for(const id of ids){
  await checkEnglish(p.locator("#modal.open"),name+" "+id);
  const detailPrice=await p.locator('#modal.open .info').filter({has:p.getByText('Price',{exact:true})}).locator('b').innerText();
  A(detailPrice.startsWith(expectedCard(id))&&!detailPrice.includes("₽"),id+" detail quote mismatch: "+detailPrice);
+ if(customGroups.has(id))A(detailPrice.endsWith('Groups of 5 or more: request a quote.'),id+' missing group quote: '+detailPrice);
  if(p.viewportSize().width<600) A(await p.locator("#modal .modal-box").evaluate(e=>e.scrollWidth<=e.clientWidth+3),id+" mobile overflowing");
 }
 const old=new URL("shinjuku/?lang=en&channel=direct&utm_source=qa#legacy",base);
