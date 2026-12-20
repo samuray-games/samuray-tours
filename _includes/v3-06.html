@@ -211,6 +211,15 @@ renderFilters();renderTours();
  if(typeof window.openApply!=="function"){window.openApply=openFallbackApply;}
  if(typeof window.openTour!=="function"){window.openTour=openFallbackDetail;}
 
+ window.setFilter=function(key){
+  var available=filterDefs.some(function(def){return def[0]===key;});
+  if(!available){return;}
+  activeFallback=key;
+  renderFallbackFilters();
+  renderFallbackTours();
+  document.getElementById('catalog').scrollIntoView({behavior:'smooth'});
+ };
+
  renderFallbackFilters();
  renderFallbackTours();
 })();

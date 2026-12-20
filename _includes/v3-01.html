@@ -28,6 +28,11 @@ header{position:sticky;top:0;z-index:20;background:rgba(245,241,232,.92);backdro
 .brand{font-weight:900;letter-spacing:.02em;font-size:1.2rem}
 .brand span{color:var(--accent)}
 .nav-actions{display:flex;gap:10px;align-items:center}
+.catalog-locale{display:inline-flex;flex:none;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink)}
+.catalog-locale button{border:0;border-radius:999px;padding:5px 7px;background:transparent;color:inherit;cursor:pointer;font-size:.75rem;font-weight:800;line-height:1.2}
+.catalog-locale button[aria-pressed="true"]{background:var(--accent);color:white}
+.catalog-locale.in-dialog{position:fixed;z-index:105;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));box-shadow:var(--shadow)}
+@media(max-width:420px){.nav{gap:6px}.nav-actions{gap:5px}.nav #topApply{padding:10px;font-size:.78rem}.catalog-locale button{padding:5px}}
 .btn{border:0;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn-primary{background:var(--accent);color:white}
 .btn-secondary{background:var(--paper);border:1px solid var(--line)}

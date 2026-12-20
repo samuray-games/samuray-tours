@@ -11,7 +11,7 @@
       var icon=card.querySelector('.tour-motif-icon');
       var label=card.querySelector('.tour-motif-label');
       if(icon&&icon.textContent!=="🧘")icon.textContent="🧘";
-      if(label&&label.textContent!=="БУДДА")label.textContent="БУДДА";
+      if(label&&!(window.SAMURAY_CATALOG_LOCALE?window.SAMURAY_CATALOG_LOCALE.equals(label,"БУДДА"):label.textContent==="БУДДА"))label.textContent="БУДДА";
     }
   }
 
