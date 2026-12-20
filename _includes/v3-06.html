@@ -187,6 +187,7 @@ renderFilters();renderTours();
   var modal=document.getElementById("modal");
   var content=document.getElementById("modalContent");
   if(!modal || !content){return;}
+  content.setAttribute("data-direct-price-tour",id);
   var points="";
   for(var i=0;i<t.points.length;i++){points+="<li>"+escapeFallback(t.points[i])+"</li>";}
   content.innerHTML="<h2>"+escapeFallback(t.title)+"</h2><p class=\"lead\">"+escapeFallback(t.desc)+"</p><div class=\"modal-grid\"><div class=\"info\"><small>Длительность</small><b>"+escapeFallback(t.duration)+"</b></div><div class=\"info\"><small>Стоимость</small><b>"+escapeFallback(t.price)+"</b></div></div><div class=\"detail-section\"><h3>Маршрут</h3><ul class=\"points\">"+points+"</ul></div><div class=\"modal-actions\"><button class=\"btn btn-primary\" type=\"button\" data-detail-apply=\""+escapeFallback(t.id)+"\">Оставить заявку</button></div>";

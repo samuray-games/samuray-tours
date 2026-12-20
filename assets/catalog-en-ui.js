@@ -22,7 +22,7 @@ window.SAMURAY_EN_TEXT = Object.assign(window.SAMURAY_EN_TEXT || {}, {
   "Темп, остановки и акценты можно адаптировать по ходу прогулки.": "We can adjust the pace, stops, and focus as we go.",
   "Остаёмся на связи": "Stay in touch",
   "Telegram и Instagram - для новых мест и идей. Для личного сообщения: @samuray_han. WhatsApp: @samuray_han.": "Find new places and ideas on Telegram and Instagram. For a direct message: @samuray_han. WhatsApp: @samuray_han.",
-  "SamuRay Tours · частные экскурсии по Токио · Telegram / Instagram: @samuray_tours · Лично: @samuray_han · Заявки: raykhalit@icloud.com · цены указаны за группу до 4 человек, если не отмечено иное.": "SamuRay Tours · Private tours in Tokyo · Telegram / Instagram: @samuray_tours · Direct messages: @samuray_han · Inquiries: raykhalit@icloud.com · Prices are for groups of up to 4 unless otherwise stated.",
+  "SamuRay Tours · частные экскурсии по Токио · Telegram / Instagram: @samuray_tours · Лично: @samuray_han · Заявки: raykhalit@icloud.com · цены указаны за группу до 4 человек, если не отмечено иное.": "SamuRay Tours · Private tours in Tokyo · Telegram / Instagram: @samuray_tours · Direct messages: @samuray_han · Inquiries: raykhalit@icloud.com · Tour prices are in US dollars and apply to groups of up to 4 unless otherwise stated.",
   "Выбранная экскурсия": "Selected tour",
   "Заявка на экскурсию": "Tour inquiry",
   "Оставьте главное. Я проверю дату, свяжусь с вами и уточню детали без превращения заявки в анкету на визу.": "Just the essentials. I'll check your date and get in touch to discuss the details. This isn't a visa application.",
