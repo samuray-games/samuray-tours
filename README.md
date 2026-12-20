@@ -78,5 +78,6 @@ CATALOG_PREVIEW=http://127.0.0.1:4000/samuray-tours/ node scripts/smoke_catalog_
 
 В английской версии действуют отдельные утверждённые цены прямого бронирования в USD,
 а не курсовой пересчёт российских цен. Источник: English USD Pricing Benchmark в Notion.
-Таблица в assets/catalog-en-locale.js привязана к существующим ID. Если прямой тариф
-не утверждён, посетитель видит «Request a quote in USD». Русские цены не меняются.
+Таблица в assets/catalog-en-locale.js привязана к существующим ID и покрывает все 25 туров.
+Для будущих туров без утверждённого тарифа предусмотрен текст «Request a quote in USD».
+Русские цены не меняются.

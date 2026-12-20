@@ -18,7 +18,9 @@
     '3d':[250,50], asakusa:[230,50], shinjuku:[260,50], tsukiji:[280,0], classic:[450,75],
     yanaka:[220,50], akiba:[260,50], architecture:[270,50], gardens:[230,50], depachika:[250,50,'capacity'],
     'season-express':[260,50], hanami:[290,null,'season'], momiji:[290,null,'season'], 'season-special':[500,75],
-    express:[500,75], imperial:[450,75], culinary:[480,75], odaiba:[450,75], temples:[450,75], contrast:[450,75], family:[460,75]
+    express:[500,75], imperial:[450,75], culinary:[480,75], odaiba:[450,75], temples:[450,75], contrast:[450,75], family:[460,75],
+    karaoke:[250,null,'larger-quote'], kamakura:[480,null,'larger-quote'],
+    kawaguchiko:[550,null,'larger-quote'], nightfull:[550,null,'larger-quote']
   };
   function directPrice(id, full) {
     if (locale !== 'en' || !id) return null;
@@ -29,6 +31,7 @@
     label+=' per private group (up to 4 guests).';
     if(rate[1])label+=' Guests 5–6: +US$'+rate[1]+' per person'+(rate[2]==='capacity'?' if capacity is confirmed.':'.');
     else if(rate[1]===0)label+=' Maximum 4 guests.';
+    if(rate[2]==='larger-quote')label+=' Groups of 5 or more: request a quote.';
     if(rate[2]==='season')label+=' Seasonal conditions are not guaranteed.';
     return label;
   }
