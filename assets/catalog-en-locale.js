@@ -12,6 +12,42 @@
   var scopes = ['header','main','footer','#modalContent','#applyFormWrap','head title',
     'head meta[name="description"]','head meta[property^="og:"]','head meta[name^="twitter:"]'];
   var missing = new Set(), localeHome = d.querySelector('.nav-actions');
+  // Approved direct English USD rates; never derive these from Russian prices.
+  // Source: English USD Pricing Benchmark - SamuRay Tours, Notion 3b9815ae752f814dbfa9d49269459b1a.
+  var usd = {
+    '3d':[250,50], asakusa:[230,50], shinjuku:[260,50], tsukiji:[280,0], classic:[450,75],
+    yanaka:[220,50], akiba:[260,50], architecture:[270,50], gardens:[230,50], depachika:[250,50,'capacity'],
+    'season-express':[260,50], hanami:[290,null,'season'], momiji:[290,null,'season'], 'season-special':[500,75],
+    express:[500,75], imperial:[450,75], culinary:[480,75], odaiba:[450,75], temples:[450,75], contrast:[450,75], family:[460,75]
+  };
+  function directPrice(id, full) {
+    if (locale !== 'en' || !id) return null;
+    var rate=Object.prototype.hasOwnProperty.call(usd,id)?usd[id]:null;
+    if(!rate)return 'Request a quote in USD';
+    var label='US$'+rate[0];
+    if(!full)return label;
+    label+=' per private group (up to 4 guests).';
+    if(rate[1])label+=' Guests 5–6: +US$'+rate[1]+' per person'+(rate[2]==='capacity'?' if capacity is confirmed.':'.');
+    else if(rate[1]===0)label+=' Maximum 4 guests.';
+    if(rate[2]==='season')label+=' Seasonal conditions are not guaranteed.';
+    return label;
+  }
+  function priceForElement(e) {
+    if(locale!=='en')return null;
+    if(e.id==='summaryPrice'){
+      var field=d.getElementById('tourId');
+      return directPrice(field&&field.value,true);
+    }
+    if(e.matches('.card .price')){
+      var card=e.closest('.card[data-tour-id]');
+      return card?directPrice(card.getAttribute('data-tour-id'),false):null;
+    }
+    if(e.matches('#modalContent .info b')){
+      var content=e.closest('#modalContent'), label=e.parentElement.querySelector('small');
+      if(label && original(label).trim()==='Стоимость')return directPrice(content.getAttribute('data-direct-price-tour'),true);
+    }
+    return null;
+  }
   function dictionary(s) {
     var base=w.SAMURAY_EN_TEXT || {}, visual=w.SAMURAY_EN_VISUAL || {};
     if(Object.prototype.hasOwnProperty.call(base,s)) return base[s];
@@ -50,7 +86,8 @@
     if(!n.parentElement || n.parentElement.closest('script,style,noscript,textarea,[data-no-catalog-i18n]')) return;
     var current=n.nodeValue, old=originals.get(n);
     var base=old && old.rendered===current ? old.base : current;
-    var next=display(base);
+    var quote=base.trim()?priceForElement(n.parentElement):null;
+    var next=quote!==null?quote:display(base);
     originals.set(n,{base:base,rendered:next});
     if(next!==current) n.nodeValue=next;
   }
@@ -125,7 +162,7 @@
     if(write){w.scrollTo({left:pos[0],top:pos[1],behavior:'instant'});if(modal)modal.scrollTop=inner;}
   }
   w.SAMURAY_CATALOG_LOCALE={display:display, original:original, equals:equals,
-    language:function(){return locale;}, audit:function(){render();return Array.from(missing);}};
+    language:function(){return locale;}, directPrice:directPrice, audit:function(){render();return Array.from(missing);}};
   d.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('[data-catalog-language]');
     if(b)set(b.getAttribute('data-catalog-language'),true);

@@ -255,6 +255,7 @@
   var modal=document.getElementById("modal");
   var content=document.getElementById("modalContent");
   if(!modal || !content){return;}
+  content.setAttribute("data-direct-price-tour",id);
 
   var routeHtml="";
   for(var i=0;i<d.route.length;i++){

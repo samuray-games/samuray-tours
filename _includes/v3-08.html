@@ -143,6 +143,9 @@
   if(!data.tourTitle || data.tourTitle==="Не выбрано"){
    data.tourTitle="Нужна помощь с выбором тура";
   }
+  var pricing=window.SAMURAY_CATALOG_LOCALE;
+  var englishQuote=pricing?pricing.directPrice(data.tourId,true):null;
+  if(englishQuote!==null)data.tourPrice=englishQuote;
   return data;
  }
 
