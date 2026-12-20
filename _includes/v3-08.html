@@ -108,12 +108,16 @@
 }
 
  function openApplicationState(id){
-  var t=id && tourMap[id] ? tourMap[id] : null;
+  var catalog=window.SAMURAY_TOUR_CATALOG;
+  var canonical=id && catalog && Object.prototype.hasOwnProperty.call(catalog,id) ? catalog[id] : null;
+  var t=canonical ? [canonical.title,canonical.fullPrice] : id && tourMap[id] ? tourMap[id] : null;
   var modal=document.getElementById("applyModal");
   if(!modal){return;}
   restoreApplyForm();
   bindApplyForm();
   resetApplicationFields(t);
+  var selectedId=document.getElementById("tourId");
+  if(canonical && selectedId){selectedId.value=id;}
   var status=document.getElementById("formStatus");
   if(status){status.innerHTML="Заявка ни к чему не обязывает. Сначала подтверждаем дату.";status.style.color="";}
   modal.scrollTop=0;
